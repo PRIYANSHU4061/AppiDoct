@@ -1,6 +1,8 @@
 package com.priyanshu4061.BookyourAppointment.AppiDoct.controller;
 
 import com.priyanshu4061.BookyourAppointment.AppiDoct.apiResponses.ApiResponse;
+import com.priyanshu4061.BookyourAppointment.AppiDoct.dto.AuthRequest;
+import com.priyanshu4061.BookyourAppointment.AppiDoct.dto.AuthResponse;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.dto.UserDto;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.entity.User;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.service.UserService;
@@ -26,8 +28,14 @@ public class UserController {
 
     //@PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_CLINIC', 'ROLE_GUARDIAN')")
     @PostMapping("/sign")
-    public ResponseEntity<ApiResponse> addUser(@RequestBody UserDto user){
+    public ResponseEntity<ApiResponse> register(@RequestBody UserDto user){
         return  ResponseEntity.ok(userService.register(user));
+    }
+
+
+    @PostMapping("/logIn")
+    public ResponseEntity<AuthResponse> logIn(@RequestBody AuthRequest request){
+        return ResponseEntity.ok(userService.logIn(request));
     }
 
     //@PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_CLINIC', 'ROLE_GUARDIAN')")

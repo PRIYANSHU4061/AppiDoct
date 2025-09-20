@@ -1,6 +1,7 @@
 package com.priyanshu4061.BookyourAppointment.AppiDoct.controller;
 
 import com.priyanshu4061.BookyourAppointment.AppiDoct.apiResponses.ApiResponse;
+import com.priyanshu4061.BookyourAppointment.AppiDoct.dto.ClinicDto;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.dto.DoctorDto;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.service.DoctorService;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -57,5 +58,7 @@ public class DoctorController {
     public ResponseEntity<List<DoctorDto>> getDoctorByClinicId(@PathVariable Long clinicId){
         return ResponseEntity.ok(doctorService.getAllDoctorsByClinicId(clinicId));
     }
+
+
 
 }

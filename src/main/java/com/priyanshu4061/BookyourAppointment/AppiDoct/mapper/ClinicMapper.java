@@ -4,6 +4,7 @@ import com.priyanshu4061.BookyourAppointment.AppiDoct.dto.ClinicDto;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.entity.Clinic;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.entity.User;
 
+
 public class ClinicMapper {
 
     public static ClinicDto toDto(Clinic clinic) {
@@ -25,8 +26,9 @@ public class ClinicMapper {
         clinic.setClinicAddress(clinicDto.getClinicAddress());
         clinic.setClinicPhone(clinicDto.getClinicPhone());
         clinic.setOwnerName(clinicDto.getOwnerName());
-        clinic.setUser(user);          // ✅ Set User entity properly
+        clinic.setUser(user);
         return clinic;
     }
+
 }
 

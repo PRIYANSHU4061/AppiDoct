@@ -20,7 +20,7 @@ public class Guardian {
     @JoinColumn(name = "user_Id", nullable = false )
     private User user;
 
-    @OneToMany(mappedBy = "guardian", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "guardian", cascade = CascadeType.ALL)
     private List<Patient> patients = new ArrayList<>();
 
     public Long getGuardianId() {return guardianId;}

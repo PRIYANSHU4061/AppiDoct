@@ -2,6 +2,8 @@ package com.priyanshu4061.BookyourAppointment.AppiDoct.entity;
 
 import jakarta.persistence.*;
 
+import java.util.List;
+
 @Entity
 public class Patient {
     @Id
@@ -15,6 +17,9 @@ public class Patient {
     @ManyToOne
     @JoinColumn(name = "guardian_id" , nullable = false)
     private Guardian guardian;
+
+    @OneToMany(mappedBy = "patient" , cascade = CascadeType.ALL)
+    private List<Appointment> appointments;
 
     public Long getPatientId() {return patientId;}
     public void setPatientId(Long patientId) {this.patientId = patientId;}

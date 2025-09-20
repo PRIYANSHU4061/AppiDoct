@@ -15,10 +15,10 @@ public class Clinic {
     private String clinicName;
     private String ownerName;
     private String clinicAddress;
+    @Column(unique = true, nullable = false)
     private String clinicPhone;
 
-
-    @OneToMany(mappedBy = "clinic" , cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "clinic" , cascade = CascadeType.ALL)
     private List<Doctor>  doctorList;
 
     @ManyToOne

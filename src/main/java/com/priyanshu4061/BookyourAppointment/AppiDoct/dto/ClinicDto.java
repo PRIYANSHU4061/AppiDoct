@@ -1,6 +1,10 @@
 package com.priyanshu4061.BookyourAppointment.AppiDoct.dto;
 
+import com.priyanshu4061.BookyourAppointment.AppiDoct.entity.Clinic;
+import com.priyanshu4061.BookyourAppointment.AppiDoct.entity.Doctor;
 import lombok.Data;
+
+import java.util.List;
 
 @Data
 public class ClinicDto {
@@ -14,7 +18,7 @@ public class ClinicDto {
 
     public ClinicDto() {}
 
-    public ClinicDto(Long clinicId, String clinicName, String ownerName, String email, String clinicPhone, String clinicAddress, Long userId) {
+    public ClinicDto(Long clinicId, String clinicName, String ownerName, String email, String clinicPhone, String clinicAddress, Long userId, Long doctorId) {
         this.clinicId = clinicId;
         this.clinicName = clinicName;
         this.ownerName = ownerName;
@@ -44,4 +48,5 @@ public class ClinicDto {
 
     public Long getUserId() {return userId;}
     public void setUserId(Long userId) {this.userId = userId;}
+
 }

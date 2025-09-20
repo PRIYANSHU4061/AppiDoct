@@ -2,8 +2,10 @@ package com.priyanshu4061.BookyourAppointment.AppiDoct.mapper;
 
 import com.priyanshu4061.BookyourAppointment.AppiDoct.dto.UserDto;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.entity.User;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 public class UserMapper {
+
     public static User toEntity(UserDto userDto){
         User user = new User();
         user.setEmail(userDto.getEmail());

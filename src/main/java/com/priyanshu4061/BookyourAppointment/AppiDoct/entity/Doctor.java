@@ -1,7 +1,6 @@
 package com.priyanshu4061.BookyourAppointment.AppiDoct.entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -21,7 +20,7 @@ public class Doctor {
     @JoinColumn(name = "clinic_id", nullable = false)
     private Clinic clinic;
 
-    @OneToMany(mappedBy = "doctor", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "doctor", cascade = CascadeType.ALL)
     private Set<Appointment> appointments = new HashSet<>();
 
 

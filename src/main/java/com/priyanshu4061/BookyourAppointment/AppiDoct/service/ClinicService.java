@@ -2,6 +2,8 @@ package com.priyanshu4061.BookyourAppointment.AppiDoct.service;
 
 import com.priyanshu4061.BookyourAppointment.AppiDoct.apiResponses.ApiResponse;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.dto.ClinicDto;
+import com.priyanshu4061.BookyourAppointment.AppiDoct.entity.Clinic;
+import com.priyanshu4061.BookyourAppointment.AppiDoct.entity.Doctor;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.entity.User;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.exception.ClinicAlreadyExistException;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.exception.ClinicNotFoundException;
@@ -9,6 +11,7 @@ import com.priyanshu4061.BookyourAppointment.AppiDoct.exception.UserNotFoundExce
 import com.priyanshu4061.BookyourAppointment.AppiDoct.mapper.ClinicMapper;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.repository.AppointmentRepository;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.repository.ClinicRepository;
+import com.priyanshu4061.BookyourAppointment.AppiDoct.repository.DoctorRepository;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
@@ -32,7 +35,7 @@ public class ClinicService {
         User user = userRepository.findById(clinicDto.getUserId())
                 .orElseThrow(() -> new UserNotFoundException("User not found with id: " + clinicDto.getUserId()));
 
-        clinicRepository.save(ClinicMapper.toEntity(clinicDto, user));
+        clinicRepository.save(ClinicMapper.toEntity(clinicDto, user ));
         return new ApiResponse("Clinic Added");
     }
 

@@ -7,7 +7,7 @@ import com.priyanshu4061.BookyourAppointment.AppiDoct.entity.Doctor;
 import java.util.List;
 
 public class DoctorMapper {
-    public static Doctor toEntity(DoctorDto doctorDto, Clinic clinic){
+    public static Doctor toEntity(DoctorDto doctorDto,Clinic clinic){
         Doctor doctor = new Doctor();
         doctor.setName(doctorDto.getName());
         doctor.setSpecialization(doctorDto.getSpecialization());
@@ -36,7 +36,7 @@ public class DoctorMapper {
                     doctorDto.setSpecialization(doctor.getSpecialization());
                     doctorDto.setFees(doctor.getFees());
                     doctorDto.setTiming(doctor.getTiming());
-                    doctorDto.setClinicId(doctor.getClinic().getClinicId()); // 🔑 helpful for Android
+                    doctorDto.setClinicId(doctor.getClinic().getClinicId());
                     return doctorDto;
                 })
                 .toList();

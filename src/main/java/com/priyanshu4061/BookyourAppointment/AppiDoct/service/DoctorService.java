@@ -6,7 +6,6 @@ import com.priyanshu4061.BookyourAppointment.AppiDoct.entity.Clinic;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.entity.Doctor;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.exception.ClinicNotFoundException;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.exception.DoctorNotFoundException;
-import com.priyanshu4061.BookyourAppointment.AppiDoct.exception.UserNotFoundException;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.mapper.DoctorMapper;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.repository.ClinicRepository;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.repository.DoctorRepository;
@@ -24,15 +23,14 @@ public class DoctorService {
         this.clinicRepository = clinicRepository;
     }
 
-
     public ApiResponse addDoctor(DoctorDto doctorDto) {
-        if(clinicRepository.findById(doctorDto.getClinicId()).isEmpty()){
-            throw new RuntimeException("ClinicId is wrong");
-        }
-        Clinic clinic = clinicRepository.findById(doctorDto.getClinicId()).orElseThrow(()-> new ClinicNotFoundException("Clinic not found"));
+
+        Clinic clinic = clinicRepository.findById(doctorDto.getClinicId())
+                .orElseThrow(() -> new ClinicNotFoundException("Clinic not found"));
         doctorRepository.save(DoctorMapper.toEntity(doctorDto, clinic));
         return new ApiResponse("Doctor registered Successfully");
     }
+
 
 
     public ApiResponse deleteDoctor(Long doctorId) {
@@ -80,9 +78,11 @@ public class DoctorService {
     public List<DoctorDto> getAllDoctorsByClinicId(Long clinicId) {
         List<Doctor> doctorList = doctorRepository.findByClinic_ClinicId(clinicId);
         if (doctorList.isEmpty()) {
-            throw new UserNotFoundException("No doctors found for clinicId: " + clinicId);
+            throw new DoctorNotFoundException("No doctors found for clinicId: " + clinicId);
         }
         return DoctorMapper.toDtoList(doctorList);
     }
+
+
 
 }

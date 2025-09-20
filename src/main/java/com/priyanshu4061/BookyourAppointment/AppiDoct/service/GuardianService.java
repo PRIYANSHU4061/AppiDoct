@@ -2,14 +2,11 @@ package com.priyanshu4061.BookyourAppointment.AppiDoct.service;
 
 import com.priyanshu4061.BookyourAppointment.AppiDoct.apiResponses.ApiResponse;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.dto.GuardianDto;
-import com.priyanshu4061.BookyourAppointment.AppiDoct.dto.PatientDto;
-import com.priyanshu4061.BookyourAppointment.AppiDoct.entity.Patient;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.entity.User;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.exception.GuardianAlreadyExistException;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.exception.GuardianNotFoundException;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.exception.UserNotFoundException;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.mapper.GuardianMapper;
-import com.priyanshu4061.BookyourAppointment.AppiDoct.mapper.PatientMapper;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.repository.AppointmentRepository;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.repository.GuardianRepository;
 import com.priyanshu4061.BookyourAppointment.AppiDoct.repository.PatientRepository;
